@@ -22,6 +22,7 @@ interface MenuItem {
 const menuItems: MenuItem[] = [
   { label: 'Dashboard', path: '/admin/dashboard', icon: '📊' },
   { label: 'Entreprises', path: '/admin/businesses', icon: '🏢' },
+  { label: 'Pays', path: '/admin/countries', icon: '🌍' },
   { label: 'Utilisateurs', path: '/admin/users', icon: '👥' },
 ];
 
