@@ -97,12 +97,12 @@ export interface UpdateProductInput {
 }
 
 /**
- * MonPetitBiz Database Client
+ * Bambu Database Client
  * 
  * This class calls the backend API to get statistics and business data.
  * It does NOT connect directly to the database.
  */
-class MonPetitBizDatabase {
+class BambuDatabase {
   private async makeRequest(endpoint: string, options?: RequestInit): Promise<any> {
     try {
       const token = getBackendServiceToken();
@@ -371,11 +371,11 @@ class MonPetitBizDatabase {
   }
 }
 
-let monpetitbizDb: MonPetitBizDatabase | null = null;
+let bambuDb: BambuDatabase | null = null;
 
-export function getMonPetitBizDatabase(): MonPetitBizDatabase {
-  if (!monpetitbizDb) {
-    monpetitbizDb = new MonPetitBizDatabase();
+export function getBambuDatabase(): BambuDatabase {
+  if (!bambuDb) {
+    bambuDb = new BambuDatabase();
   }
-  return monpetitbizDb;
+  return bambuDb;
 }

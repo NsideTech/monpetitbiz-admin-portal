@@ -1,6 +1,6 @@
-# MonPetitBiz Admin Portal
+# Bambu Admin Portal
 
-Admin dashboard web application for MonPetitBiz business management. This is a separate Next.js application that communicates with the MonPetitBiz API backend.
+Admin dashboard web application for Bambu business management. This is a separate Next.js application that communicates with the Bambu API backend.
 
 ## Features
 
@@ -21,7 +21,7 @@ Admin dashboard web application for MonPetitBiz business management. This is a s
 ## Prerequisites
 
 - Node.js 18+ and npm
-- Access to the MonPetitBiz API backend
+- Access to the Bambu API backend
 - A valid business account (created via WhatsApp or API)
 
 ## Installation
@@ -29,7 +29,7 @@ Admin dashboard web application for MonPetitBiz business management. This is a s
 1. Clone the repository:
 ```bash
 git clone <repository-url>
-cd monpetitbiz-admin-portal
+cd bambu-admin-portal
 ```
 
 2. Install dependencies:
@@ -54,7 +54,7 @@ BACKEND_SERVICE_TOKEN=your_service_token_here
 
 For production, use your production API URL:
 ```bash
-NEXT_PUBLIC_API_URL=https://api.monpetitbiz.com
+NEXT_PUBLIC_API_URL=https://api.bambu.com
 BACKEND_SERVICE_TOKEN=your_production_service_token
 ```
 
@@ -83,7 +83,7 @@ npm start
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `NEXT_PUBLIC_API_URL` | ✅ | URL of the MonPetitBiz API backend (default: http://localhost:9000) |
+| `NEXT_PUBLIC_API_URL` | ✅ | URL of the Bambu API backend (default: http://localhost:9000) |
 | `BACKEND_SERVICE_TOKEN` | ✅ | Service token for authenticating requests to the backend. Must match `SERVICE_TOKEN` in the backend configuration |
 
 ### Development
@@ -94,7 +94,7 @@ BACKEND_SERVICE_TOKEN=your_service_token_here
 
 ### Production
 ```bash
-NEXT_PUBLIC_API_URL=https://api.monpetitbiz.com
+NEXT_PUBLIC_API_URL=https://api.bambu.com
 BACKEND_SERVICE_TOKEN=your_production_service_token
 ```
 
@@ -107,7 +107,7 @@ BACKEND_SERVICE_TOKEN=your_production_service_token
 
 ## API Integration
 
-The admin portal communicates with the MonPetitBiz API using:
+The admin portal communicates with the Bambu API using:
 
 - **Authentication endpoints**:
   - `POST /auth/send-otp` - Request OTP code
@@ -132,7 +132,7 @@ All dashboard endpoints require JWT authentication via Bearer token in the Autho
 ## Project Structure
 
 ```
-monpetitbiz-admin-portal/
+bambu-admin-portal/
 ├── src/
 │   ├── app/                    # Next.js app router pages
 │   │   ├── login/              # Login page
@@ -152,7 +152,7 @@ monpetitbiz-admin-portal/
 │       ├── api.ts              # API client
 │       ├── auth.ts             # Authentication service
 │       ├── auth-helpers.ts     # Server-side auth helpers
-│       └── monpetitbiz-db.ts   # Admin portal backend proxy client
+│       └── bambu-db.ts   # Admin portal backend proxy client
 ├── public/                     # Static assets
 ├── package.json
 ├── tsconfig.json
@@ -175,7 +175,7 @@ Le projet est optimisé pour Vercel avec Next.js 16 et Neon PostgreSQL.
    ```
 
 2. **Variables d'environnement à configurer**:
-   - `NEXT_PUBLIC_API_URL` - URL de votre backend API (ex: https://api.monpetitbiz.com)
+   - `NEXT_PUBLIC_API_URL` - URL de votre backend API (ex: https://api.bambu.com)
    - `BACKEND_SERVICE_TOKEN` - Token de service backend
    - `JWT_SECRET` - Secret pour tokens JWT (générer avec `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`)
    - `DATABASE_TYPE` - `neon` (recommandé)
@@ -218,7 +218,7 @@ Ensure the backend API is configured to accept requests from your admin portal:
 
 1. Set `FRONTEND_URL` environment variable in the backend:
 ```bash
-FRONTEND_URL=https://admin.monpetitbiz.com
+FRONTEND_URL=https://admin.bambu.com
 ```
 
 2. The backend CORS configuration will automatically allow requests from this URL in production.
@@ -251,9 +251,9 @@ If you see CORS errors, ensure:
 ## Support
 
 For issues or questions:
-1. Check the [MonPetitBiz API documentation](../MonPetitBiz/README.md)
-2. Review the [Admin Portal Setup Guide](../MonPetitBiz/docs/admin-portal-setup.md)
-3. Contact support: support@monpetitbiz.com
+1. Check the [Bambu API documentation](../Bambu/README.md)
+2. Review the [Admin Portal Setup Guide](../Bambu/docs/admin-portal-setup.md)
+3. Contact support: support@bambu.com
 
 ## License
 

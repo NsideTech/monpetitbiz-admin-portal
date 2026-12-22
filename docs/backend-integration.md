@@ -1,8 +1,8 @@
-# Intégration avec le backend MonPetitBiz
+# Intégration avec le backend Bambu
 
 ## Vue d'ensemble
 
-Le portail admin communique avec le backend MonPetitBiz via des routes API proxy qui utilisent un token de service/admin pour l'authentification.
+Le portail admin communique avec le backend Bambu via des routes API proxy qui utilisent un token de service/admin pour l'authentification.
 
 ## Configuration requise dans le backend
 
@@ -43,7 +43,7 @@ Le backend doit autoriser les requêtes depuis le portail admin. Cette configura
 Ajoutez dans votre fichier `.env.local` :
 
 ```bash
-# URL du backend MonPetitBiz
+# URL du backend Bambu
 NEXT_PUBLIC_API_URL=http://localhost:9000
 
 # Token de service/admin pour authentifier les requêtes vers le backend
@@ -70,7 +70,7 @@ Frontend (Portail Admin)
     ↓
 Routes API Next.js (/api/backend/dashboard/*)
     ↓ (avec BACKEND_SERVICE_TOKEN)
-Backend MonPetitBiz (/admin/dashboard/*)
+Backend Bambu (/admin/dashboard/*)
     ↓
 DashboardService
     ↓

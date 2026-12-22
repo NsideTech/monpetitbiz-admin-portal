@@ -7,8 +7,8 @@ import { runStartupValidation } from '@/lib/startup-validation';
 runStartupValidation();
 
 export const metadata: Metadata = {
-  title: 'MonPetitBiz Admin Portal',
-  description: 'Admin dashboard for MonPetitBiz business management',
+  title: 'Bambu Admin Portal',
+  description: 'Admin dashboard for Bambu business management',
 };
 
 export default function RootLayout({

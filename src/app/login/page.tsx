@@ -62,7 +62,7 @@ export default function LoginPage() {
         maxWidth: '400px',
       }}>
         <h1 style={{ marginBottom: '30px', textAlign: 'center' }}>
-          MonPetitBiz Admin
+          Bambu Admin
         </h1>
 
         {error && (

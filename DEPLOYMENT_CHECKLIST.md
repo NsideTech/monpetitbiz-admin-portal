@@ -134,8 +134,8 @@ Utilisez cette checklist avant chaque déploiement en production.
 ## ✅ Phase 6: Domaine personnalisé (Optionnel)
 
 ### Configuration DNS
-- [ ] Domaine acheté (ex: `monpetitbiz.com`)
-- [ ] Domaine ajouté dans Vercel: `admin.monpetitbiz.com`
+- [ ] Domaine acheté (ex: `bambu.com`)
+- [ ] Domaine ajouté dans Vercel: `admin.bambu.com`
 - [ ] DNS CNAME configuré:
   ```
   Type: CNAME

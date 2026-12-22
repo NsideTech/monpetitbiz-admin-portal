@@ -109,7 +109,7 @@ export default function DashboardPage() {
           justifyContent: 'space-between',
           alignItems: 'center',
         }}>
-          <h1>MonPetitBiz Dashboard</h1>
+          <h1>Bambu Dashboard</h1>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             {authService.getUser()?.role === 'admin' && (
               <button

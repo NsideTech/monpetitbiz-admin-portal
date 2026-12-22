@@ -22,6 +22,7 @@ interface MenuItem {
 const menuItems: MenuItem[] = [
   { label: 'Dashboard', path: '/admin/dashboard', icon: '📊' },
   { label: 'Entreprises', path: '/admin/businesses', icon: '🏢' },
+  { label: 'Pays', path: '/admin/countries', icon: '🌍' },
   { label: 'Utilisateurs', path: '/admin/users', icon: '👥' },
 ];
 
@@ -108,7 +109,7 @@ export function AdminSidebar() {
           fontWeight: 'bold',
           color: 'white',
         }}>
-          MonPetitBiz
+          Bambu
         </h2>
         <p style={{
           margin: '4px 0 0 0',
