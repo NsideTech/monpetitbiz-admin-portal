@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { getMonPetitBizDatabase, type PaginatedBusinesses, type Business } from '@/lib/monpetitbiz-db';
+import { getBambuDatabase, type PaginatedBusinesses, type Business } from '@/lib/bambu-db';
 import { Pagination } from '@/components/admin/Pagination';
 import { useRouter } from 'next/navigation';
 
@@ -26,7 +26,7 @@ export default function BusinessesPage() {
     try {
       setLoading(true);
       setError(null);
-      const db = getMonPetitBizDatabase();
+      const db = getBambuDatabase();
       const result: PaginatedBusinesses = await db.getBusinessesPaginated(
         currentPage,
         limit,

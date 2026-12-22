@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getMonPetitBizDatabase } from '@/lib/monpetitbiz-db';
+import { getBambuDatabase } from '@/lib/bambu-db';
 import { requireAdmin } from '@/lib/auth-helpers';
 
 export async function GET(request: NextRequest) {
   try {
     await requireAdmin();
 
-    const db = getMonPetitBizDatabase();
+    const db = getBambuDatabase();
     const businesses = await db.getAllBusinessesWithStats();
 
     return NextResponse.json({

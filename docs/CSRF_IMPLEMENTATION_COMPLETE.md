@@ -82,9 +82,9 @@ if (!await validateCsrfToken(request)) {
 ### Attaque CSRF Typique (BLOQUÉE ✅)
 
 **Scénario**:
-1. Utilisateur connecté sur `app.monpetitbiz.com`
+1. Utilisateur connecté sur `app.bambu.com`
 2. Visite un site malveillant `evil.com`
-3. Le site malveillant essaie de forcer une requête POST vers `app.monpetitbiz.com/api/users`
+3. Le site malveillant essaie de forcer une requête POST vers `app.bambu.com/api/users`
 
 **Pourquoi ça échoue**:
 - Le site malveillant a le cookie de session (envoyé automatiquement)

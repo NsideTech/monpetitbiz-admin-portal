@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { getMonPetitBizDatabase, type BusinessDetails, type Product, type CreateProductInput, type UpdateProductInput } from '@/lib/monpetitbiz-db';
+import { getBambuDatabase, type BusinessDetails, type Product, type CreateProductInput, type UpdateProductInput } from '@/lib/bambu-db';
 
 export default function BusinessDetailsPage() {
   const params = useParams();
@@ -41,7 +41,7 @@ export default function BusinessDetailsPage() {
     try {
       setLoading(true);
       setError(null);
-      const db = getMonPetitBizDatabase();
+      const db = getBambuDatabase();
       const result = await db.getBusinessDetails(businessId);
       setDetails(result);
     } catch (err: any) {
@@ -56,7 +56,7 @@ export default function BusinessDetailsPage() {
     try {
       setProductsLoading(true);
       setError(null);
-      const db = getMonPetitBizDatabase();
+      const db = getBambuDatabase();
       const productsList = await db.getBusinessProducts(businessId);
       setProducts(productsList);
       console.log('Products loaded:', productsList);
@@ -79,7 +79,7 @@ export default function BusinessDetailsPage() {
       setActionLoading(true);
       setError(null);
       setSuccessMessage(null);
-      const db = getMonPetitBizDatabase();
+      const db = getBambuDatabase();
       await db.blockBusiness(businessId, !details.business.isActive);
       setSuccessMessage(`Entreprise ${!details.business.isActive ? 'débloquée' : 'bloquée'} avec succès`);
       await loadDetails();
@@ -102,7 +102,7 @@ export default function BusinessDetailsPage() {
       setActionLoading(true);
       setError(null);
       setSuccessMessage(null);
-      const db = getMonPetitBizDatabase();
+      const db = getBambuDatabase();
       await db.blockBusinessUsers(businessId, !details.business.isActive);
       setSuccessMessage(`Utilisateurs ${!details.business.isActive ? 'débloqués' : 'bloqués'} avec succès`);
       await loadDetails();
@@ -122,7 +122,7 @@ export default function BusinessDetailsPage() {
       setActionLoading(true);
       setError(null);
       setSuccessMessage(null);
-      const db = getMonPetitBizDatabase();
+      const db = getBambuDatabase();
       await db.deleteBusiness(businessId);
       setSuccessMessage('Entreprise supprimée avec succès');
       setTimeout(() => {
@@ -147,7 +147,7 @@ export default function BusinessDetailsPage() {
       setSuccessMessage(null);
       setUploadResult(null);
 
-      const db = getMonPetitBizDatabase();
+      const db = getBambuDatabase();
       const result = await db.uploadProductsFromCSV(businessId, file);
 
       if (result.success) {
@@ -277,7 +277,7 @@ export default function BusinessDetailsPage() {
       setError(null);
       setSuccessMessage(null);
 
-      const db = getMonPetitBizDatabase();
+      const db = getBambuDatabase();
       if (editingProduct) {
         await db.updateProduct(businessId, editingProduct.id, {
           name: productForm.name,
@@ -309,7 +309,7 @@ export default function BusinessDetailsPage() {
       setError(null);
       setSuccessMessage(null);
 
-      const db = getMonPetitBizDatabase();
+      const db = getBambuDatabase();
       await db.deleteProduct(businessId, product.id);
       setSuccessMessage('Produit supprimé avec succès');
       await loadProducts();

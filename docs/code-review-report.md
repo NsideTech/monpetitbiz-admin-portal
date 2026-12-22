@@ -1,4 +1,4 @@
-# Rapport de Revue de Code — MonPetitBiz Admin Portal
+# Rapport de Revue de Code — Bambu Admin Portal
 **Date**: 12 mai 2026  
 **Révisé par**: Fabrice Ilboudo — Ilboudo Technologies Inc.  
 **Version**: 1.0.0  
@@ -8,7 +8,7 @@
 
 ## Résumé Exécutif
 
-Le portail admin MonPetitBiz est une application Next.js (v14) qui fournit une interface de gestion pour les entreprises. Le projet est **fonctionnel mais présente des risques de sécurité critiques** qui doivent être corrigés avant toute mise en production.
+Le portail admin Bambu est une application Next.js (v14) qui fournit une interface de gestion pour les entreprises. Le projet est **fonctionnel mais présente des risques de sécurité critiques** qui doivent être corrigés avant toute mise en production.
 
 ### Statistiques du projet
 - **Lignes de code**: ~6,400 lignes (TypeScript/TSX)
@@ -120,7 +120,7 @@ getToken(): string | null {
 **Solution**:
 1. **Clarifier les responsabilités**:
    - `apiClient` (client-side) → pour les routes `/api/*` du portail Next.js (utilise cookies httpOnly automatiquement)
-   - `monpetitbizDb` (server-side) → pour communiquer avec le backend externe (utilise BACKEND_SERVICE_TOKEN)
+   - `bambuDb` (server-side) → pour communiquer avec le backend externe (utilise BACKEND_SERVICE_TOKEN)
 
 2. **Supprimer `getToken()` du client**:
 ```typescript
@@ -301,11 +301,11 @@ export function getDatabase(): DatabaseAdapter {
 
 ---
 
-### 2. Duplication entre `ApiClient` et `MonPetitBizDatabase`
+### 2. Duplication entre `ApiClient` et `BambuDatabase`
 **Sévérité**: 🟡 **Amélioration recommandée**
 
 **Observation**:
-- `ApiClient` (client-side) et `MonPetitBizDatabase` (server-side) font tous deux des appels HTTP
+- `ApiClient` (client-side) et `BambuDatabase` (server-side) font tous deux des appels HTTP
 - Certaines méthodes sont dupliquées avec des logiques similaires
 
 **Impact**: Maintenance difficile, risque de divergence
@@ -539,7 +539,7 @@ Ajouter un `.eslintrc.json` strict:
 
 **Exemples**:
 ```typescript
-// src/lib/monpetitbiz-db.ts:128
+// src/lib/bambu-db.ts:128
 } catch (error: any) {
   if (error.message.includes('Backend API error')) {
 ```
@@ -715,7 +715,7 @@ npm update next react react-dom
 
 ## 🎯 Conclusion
 
-Le projet MonPetitBiz Admin Portal présente une **architecture solide** avec de bonnes pratiques (TypeScript strict, pattern Adapter, documentation). Cependant, les **vulnérabilités de sécurité critiques** autour de l'authentification rendent le projet **non déployable en production** dans son état actuel.
+Le projet Bambu Admin Portal présente une **architecture solide** avec de bonnes pratiques (TypeScript strict, pattern Adapter, documentation). Cependant, les **vulnérabilités de sécurité critiques** autour de l'authentification rendent le projet **non déployable en production** dans son état actuel.
 
 **Effort estimé pour correction critique**: 2-3 jours développeur
 **Effort estimé pour amélioration complète**: 2-3 semaines développeur

@@ -168,7 +168,7 @@ $ npm run build
 
 **Branche**: `upgrade-nextjs-16-security`  
 **Base**: `develop`  
-**URL**: https://github.com/NsideTech/monpetitbiz-admin-portal/pull/new/upgrade-nextjs-16-security
+**URL**: https://github.com/NsideTech/bambu-admin-portal/pull/new/upgrade-nextjs-16-security
 
 ### Prochaines étapes recommandées
 

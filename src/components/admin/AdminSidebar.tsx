@@ -108,7 +108,7 @@ export function AdminSidebar() {
           fontWeight: 'bold',
           color: 'white',
         }}>
-          MonPetitBiz
+          Bambu
         </h2>
         <p style={{
           margin: '4px 0 0 0',

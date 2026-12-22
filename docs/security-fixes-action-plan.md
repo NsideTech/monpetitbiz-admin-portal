@@ -1,6 +1,6 @@
 # Plan d'Action — Corrections de Sécurité Critiques
 
-**Projet**: MonPetitBiz Admin Portal  
+**Projet**: Bambu Admin Portal  
 **Date**: 12 mai 2026  
 **Priorité**: 🔴 CRITIQUE — À implémenter avant toute mise en production
 
@@ -789,7 +789,7 @@ this.client.interceptors.request.use(
 **Fichier**: `docs/security.md` (nouveau)
 
 ```markdown
-# Sécurité — MonPetitBiz Admin Portal
+# Sécurité — Bambu Admin Portal
 
 ## Authentification
 

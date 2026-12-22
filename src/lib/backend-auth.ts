@@ -1,5 +1,5 @@
 /**
- * Gestion de l'authentification avec le backend MonPetitBiz
+ * Gestion de l'authentification avec le backend Bambu
  * Utilise un token de service/admin partagé pour authentifier toutes les requêtes
  */
 

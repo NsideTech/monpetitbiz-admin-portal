@@ -1,6 +1,6 @@
 # Déploiement sur Vercel - Guide complet
 
-Ce guide explique comment déployer le **MonPetitBiz Admin Portal** sur Vercel.
+Ce guide explique comment déployer le **Bambu Admin Portal** sur Vercel.
 
 ---
 
@@ -10,7 +10,7 @@ Avant de commencer, assurez-vous d'avoir:
 
 1. ✅ Un compte [Vercel](https://vercel.com) (gratuit pour commencer)
 2. ✅ Un compte [Neon](https://neon.tech) avec une base de données PostgreSQL configurée
-3. ✅ Le backend MonPetitBiz API déployé et accessible
+3. ✅ Le backend Bambu API déployé et accessible
 4. ✅ Les variables d'environnement suivantes prêtes:
    - `NEXT_PUBLIC_API_URL` - URL de votre backend API
    - `BACKEND_SERVICE_TOKEN` - Token de service backend
@@ -36,7 +36,7 @@ git push origin develop
 
 1. Allez sur [vercel.com/new](https://vercel.com/new)
 2. Connectez votre compte GitHub/GitLab/Bitbucket
-3. Sélectionnez le repository `monpetitbiz-admin-portal`
+3. Sélectionnez le repository `bambu-admin-portal`
 4. Configurez le projet:
    - **Framework Preset**: Next.js (détecté automatiquement)
    - **Root Directory**: `./` (racine)
@@ -52,7 +52,7 @@ Dans l'onglet "Environment Variables", ajoutez:
 
 ```bash
 # API Backend
-NEXT_PUBLIC_API_URL=https://api.monpetitbiz.com
+NEXT_PUBLIC_API_URL=https://api.bambu.com
 
 # Backend Service
 BACKEND_SERVICE_TOKEN=votre_token_backend_production
@@ -102,7 +102,7 @@ vercel
 # - Set up and deploy? Yes
 # - Which scope? Votre compte
 # - Link to existing project? No
-# - Project name? monpetitbiz-admin-portal
+# - Project name? bambu-admin-portal
 # - Directory? ./
 # - Override settings? No
 
@@ -227,7 +227,7 @@ VALUES (
 ### Ajouter un domaine
 
 1. Dans le dashboard Vercel, allez dans **Settings > Domains**
-2. Ajoutez votre domaine: `admin.monpetitbiz.com`
+2. Ajoutez votre domaine: `admin.bambu.com`
 3. Configurez les DNS chez votre registrar:
 
 ```
@@ -247,7 +247,7 @@ Vercel supporte 3 environnements:
 
 ### Production
 ```bash
-NEXT_PUBLIC_API_URL=https://api.monpetitbiz.com
+NEXT_PUBLIC_API_URL=https://api.bambu.com
 BACKEND_SERVICE_TOKEN=token_prod_xyz123
 JWT_SECRET=secret_prod_abc456
 DATABASE_TYPE=neon
@@ -256,7 +256,7 @@ DATABASE_URL=postgresql://prod_user:pass@prod.neon.tech/prod_db
 
 ### Preview (branches de feature)
 ```bash
-NEXT_PUBLIC_API_URL=https://api-staging.monpetitbiz.com
+NEXT_PUBLIC_API_URL=https://api-staging.bambu.com
 BACKEND_SERVICE_TOKEN=token_staging_xyz123
 JWT_SECRET=secret_staging_abc456
 DATABASE_TYPE=neon
